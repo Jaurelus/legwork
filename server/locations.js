@@ -173,6 +173,27 @@ export const STATES = Object.fromEntries(
 
 const FOREIGN = /\b(london|united kingdom|uk|england|scotland|canada|toronto|vancouver|montreal|ontario|india|bangalore|bengaluru|hyderabad|pune|germany|berlin|munich|france|paris|ireland|dublin|netherlands|amsterdam|spain|madrid|barcelona|poland|warsaw|portugal|lisbon|israel|tel aviv|singapore|japan|tokyo|australia|sydney|melbourne,? australia|brazil|s[aã]o paulo|argentina|colombia|philippines|china|beijing|shanghai|korea|seoul|emea|apac|latam|non-us)\b|(?<!new )mexico\b/i;
 
+// A town you added yourself, because the built-in list doesn't have it. It then behaves like any listed city.
+let own = null;
+const places = () => (own ? [own, ...CITIES] : CITIES);
+export function setCustomPlace(location) {
+  const m = location?.custom && location.label.match(/^(.+), ([A-Z]{2})$/);
+  own = m ? { name: m[1], st: m[2], lat: location.lat, lng: location.lng, label: location.label, own: true, re: new RegExp(`\\b${esc(m[1])}\\b`, 'i') } : null;
+}
+
+/** Check a hand-entered town ("Town, ST" plus "latitude, longitude"). Returns { location } or { error }. */
+export function customPlace(label = '', coords = '') {
+  const m = String(label).trim().match(/^([^,]{2,60}),\s*([A-Za-z]{2})$/);
+  const st = m?.[2].toUpperCase();
+  if (!m || !STATES[st]) return { error: 'Type your town as City, ST with a US state, for example Ocala, FL.' };
+  const n = String(coords).trim().match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+  const lat = Number(n?.[1]);
+  const lng = Number(n?.[2]);
+  // Covers the US including Alaska, Hawaii and Puerto Rico; mostly catches swapped or unsigned numbers.
+  if (!n || lat < 17 || lat > 72 || lng < -180 || lng > -64) return { error: 'Enter coordinates as latitude, longitude, for example 29.19, -82.14.' };
+  return { location: { label: `${m[1].trim()}, ${st}`, lat, lng, custom: true } };
+}
+
 export function haversine(lat1, lng1, lat2, lng2) {
   const R = 3958.8;
   const rad = (d) => (d * Math.PI) / 180;
@@ -200,8 +221,9 @@ export function jobGeo(loc) {
     const st = stateAbbr(part);
     if (st) usSignal = true;
     let hit = false;
-    for (const c of CITIES) {
-      if (c.re.test(part) && (!st || st === c.st)) {
+    for (const c of places()) {
+      // A town you added only counts when the posting names its state too.
+      if (c.re.test(part) && (c.own ? st === c.st : !st || st === c.st)) {
         points.push({ lat: c.lat, lng: c.lng, label: c.label, approx: false });
         hit = true;
         usSignal = true;
@@ -221,7 +243,7 @@ export function jobGeo(loc) {
 /** Names of known cities within `miles` of a point, nearest first (used to search employers for local work). */
 export function nearbyCityNames(lat, lng, miles, max = 12) {
   if (lat == null) return [];
-  return CITIES.map((c) => ({ c, d: haversine(lat, lng, c.lat, c.lng) }))
+  return places().map((c) => ({ c, d: haversine(lat, lng, c.lat, c.lng) }))
     .filter((x) => x.d <= miles)
     .sort((a, b) => a.d - b.d)
     .slice(0, max)
@@ -231,7 +253,7 @@ export function nearbyCityNames(lat, lng, miles, max = 12) {
 /** Autocomplete for the onboarding field. */
 export function searchPlaces(q = '') {
   const s = q.trim().toLowerCase();
-  const all = CITIES.map((c) => c.label);
+  const all = places().map((c) => c.label);
   return (s ? all.filter((l) => l.toLowerCase().includes(s)) : all).slice(0, 12);
 }
 
@@ -240,8 +262,8 @@ export function resolvePlace(label = '') {
   if (!m) return null;
   const name = m[1].trim().toLowerCase();
   const st = m[2]?.toUpperCase();
-  const c = CITIES.find((c) => c.name.toLowerCase() === name && (!st || c.st === st));
-  return c ? { label: c.label, lat: c.lat, lng: c.lng } : null;
+  const c = places().find((c) => c.name.toLowerCase() === name && (!st || c.st === st));
+  return c ? { label: c.label, lat: c.lat, lng: c.lng, ...(c.own && { custom: true }) } : null;
 }
 
 /** Nearest known city to raw coordinates (browser geolocation). */

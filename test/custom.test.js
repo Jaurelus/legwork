@@ -7,6 +7,7 @@ import path from 'node:path';
 import { matchesRoles, wantsTitle } from '../server/filters.js';
 import { saveResume } from '../server/resume.js';
 import { scoreJob } from '../server/score.js';
+import { customPlace, setCustomPlace, jobGeo, resolvePlace, nearbyCityNames } from '../server/locations.js';
 import { createApp } from '../server/index.js';
 import { DEFAULT_SETTINGS } from '../server/db.js';
 
@@ -62,4 +63,38 @@ test('uploading a resume saves it and keeps the rest of the profile', async (t) 
   assert.equal(settings.profile.resumeFile, path.join(dir, 'Sam Resume.pdf'));
   assert.deepEqual(settings.targetRoles, ['nurse']);
   assert.ok(fs.existsSync(settings.profile.resumeFile));
+});
+
+test('any US town can be added by name and coordinates', () => {
+  assert.match(customPlace('Nowhere', '29.19, -82.14').error, /City, ST/);
+  assert.match(customPlace('Ocala, ZZ', '29.19, -82.14').error, /City, ST/);
+  assert.match(customPlace('Ocala, FL', '-82.14, 29.19').error, /latitude, longitude/);
+  assert.match(customPlace('Ocala, FL', 'somewhere').error, /latitude, longitude/);
+  const { location } = customPlace(' Smallville, ks ', '38.5,-98.1');
+  assert.deepEqual(location, { label: 'Smallville, KS', lat: 38.5, lng: -98.1, custom: true });
+  assert.ok(jobGeo('Smallville, KS').points[0].approx, 'unknown towns fall back to the state');
+  setCustomPlace(location);
+  try {
+    const hit = jobGeo('Smallville, KS').points[0];
+    assert.equal(hit.approx, false);
+    assert.equal(hit.label, 'Smallville, KS');
+    assert.ok(jobGeo('Smallville, OH').points[0].approx, 'same name in another state is not your town');
+    assert.equal(resolvePlace('Smallville, KS').custom, true);
+    assert.ok(nearbyCityNames(38.5, -98.1, 20).includes('Smallville'));
+  } finally {
+    setCustomPlace(null);
+  }
+});
+
+test('a custom town is saved through the settings API', async (t) => {
+  const { server, db } = createApp({ dbFile: ':memory:' });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => { setCustomPlace(null); server.close(); db.close(); });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const put = async (body) => (await fetch(`${base}/api/settings`, { method: 'PUT', body: JSON.stringify(body) })).json();
+  assert.match((await put({ locationLabel: 'Smallville, KS' })).error, /city list/);
+  assert.match((await put({ customPlace: { label: 'Smallville, KS', coords: 'x' } })).error, /latitude/);
+  const saved = await put({ customPlace: { label: 'Smallville, KS', coords: '38.5, -98.1' } });
+  assert.equal(saved.location.label, 'Smallville, KS');
+  assert.equal((await put({ locationLabel: 'Smallville, KS' })).location.lat, 38.5);
 });

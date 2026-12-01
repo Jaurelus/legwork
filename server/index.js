@@ -7,7 +7,7 @@ import { scoreJob, scoreQuick, WEIGHTS, QUICK_WEIGHTS } from './score.js';
 import { scrapeAll, scrapeCompany, scrapeStatus, patchStatus } from './scraper.js';
 import { detect, UserError } from './detect.js';
 import { verifyJob, verifyInfo, checkCompanySite, pool } from './verify.js';
-import { searchPlaces, resolvePlace, nearestPlace, jobGeo, nearbyCityNames, STATES } from './locations.js';
+import { searchPlaces, resolvePlace, nearestPlace, jobGeo, nearbyCityNames, STATES, customPlace, setCustomPlace } from './locations.js';
 import { detectLevel } from './score.js';
 import { matchesRoles } from './filters.js';
 import { saveResume, MAX_RESUME_BYTES } from './resume.js';
@@ -23,6 +23,7 @@ const CAP_COUNTS = ['saved', 'applied', 'interviewing', 'offer', 'rejected', 'de
 export function createApp({ dbFile = process.env.DB_FILE || path.join(ROOT, 'data', 'legwork.db'), filesDir = path.join(ROOT, 'applications'), autoRefresh = false } = {}) {
   const db = openDb(dbFile);
   seedCompanies(db, JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'companies.json'), 'utf8')));
+  setCustomPlace(getSettings(db).location);
 
   const send = (res, code, body) => {
     res.writeHead(code, { 'content-type': 'application/json' });
@@ -169,13 +170,19 @@ export function createApp({ dbFile = process.env.DB_FILE || path.join(ROOT, 'dat
       }
       if (p === '/api/settings' && m === 'PUT') {
         const b = await readBody(req);
-        if (b.locationLabel) {
+        if (b.customPlace) {
+          const { location, error } = customPlace(b.customPlace.label, b.customPlace.coords);
+          if (error) return send(res, 400, { error });
+          b.location = location;
+        } else if (b.locationLabel) {
           const place = resolvePlace(b.locationLabel);
-          if (!place) return send(res, 400, { error: `"${b.locationLabel}" isn't in the city list yet. Pick a nearby city from the suggestions, or use your current location.` });
+          if (!place) return send(res, 400, { error: `"${b.locationLabel}" isn't in the built-in city list. Add it under “My town isn’t listed”, pick a nearby city, or use your current location.` });
           b.location = place;
         }
         if (b.coords) b.location = nearestPlace(b.coords.lat, b.coords.lng);
-        return send(res, 200, setSettings(db, b));
+        const saved = setSettings(db, b);
+        setCustomPlace(saved.location);
+        return send(res, 200, saved);
       }
       if (p === '/api/places' && m === 'GET') return send(res, 200, searchPlaces(url.searchParams.get('q') || ''));
 

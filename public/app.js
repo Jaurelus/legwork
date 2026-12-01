@@ -85,9 +85,13 @@ function gate(editing = false) {
         <input type="text" id="roles" placeholder="e.g. software engineer, data analyst, registered nurse" value="${esc((s.targetRoles || []).join(', '))}">
         <small class="muted">A job shows up when its title contains every word of one of these.${editing ? ' Empty means software roles.' : ''}</small></div>
       <div class="field"><label for="loc">City</label>
-        <div class="inline"><input type="text" id="loc" list="places" autocomplete="off" placeholder="Miami, FL" value="${esc(s.location?.label?.replace(/^Near /, '') || '')}">
+        <div class="inline"><input type="text" id="loc" list="places" autocomplete="off" placeholder="City, ST" value="${esc(s.location?.label?.replace(/^Near /, '') || '')}">
         <button type="button" class="btn" id="geo">Use my location</button></div>
-        <datalist id="places"></datalist></div>
+        <datalist id="places"></datalist>
+        <details ${s.location?.custom ? 'open' : ''} style="margin-top:8px"><summary class="muted">My town isn’t listed</summary>
+          <label for="own" style="display:block;margin-top:8px">Type it above as City, ST, then enter its coordinates</label>
+          <input type="text" id="own" autocomplete="off" placeholder="latitude, longitude  e.g. 29.19, -82.14" value="${s.location?.custom ? `${s.location.lat}, ${s.location.lng}` : ''}">
+          <small class="muted">In Google Maps, right-click your town and click the numbers to copy them.</small></details></div>
       <div class="field"><label for="rad">Career: count it as “nearby” within</label>${sel('rad', [25, 50, 60, 100, 150, 250], s.radiusMiles, 'miles')}</div>
       <div class="field"><label for="qrad">Right now (short-term work): how far will you commute?</label>${sel('qrad', [10, 15, 20, 30, 40, 60], s.quickRadius, 'miles')}</div>
       <label class="check"><input type="checkbox" id="remote" ${s.remoteOk ? 'checked' : ''}><span>Include remote roles<small>US-based remote only</small></span></label>
@@ -114,8 +118,11 @@ function gate(editing = false) {
   const loc = $app.querySelector('#loc');
   const err = $app.querySelector('#err');
   const prev = s.location?.label?.replace(/^Near /, '') || '';
+  const own = $app.querySelector('#own');
+  const prevOwn = own.value;
   loc.addEventListener('input', async () => {
     coords = null;
+    if (own.value === prevOwn) own.value = ''; // old coordinates don't belong to a new city
     const list = await api('/api/places?q=' + enc(loc.value)).catch(() => []);
     $app.querySelector('#places').innerHTML = list.map((p) => `<option value="${esc(p)}">`).join('');
   });
@@ -139,16 +146,18 @@ function gate(editing = false) {
     };
     if (!editing && !body.targetRoles.length) { err.textContent = 'List at least one position you want, e.g. “data analyst”.'; return; }
     const rolesChanged = body.targetRoles.join() !== (s.targetRoles || []).join();
+    const radiusChanged = body.quickRadius !== s.quickRadius;
     if (coords) body.coords = coords;
+    else if (own.value.trim() && (own.value !== prevOwn || loc.value !== prev)) body.customPlace = { label: loc.value.trim(), coords: own.value.trim() };
     else if (loc.value.trim() && loc.value !== prev) body.locationLabel = loc.value.trim();
     else if (!s.location?.label) { err.textContent = 'Pick a city or use your location so we can rank by distance.'; return; }
     try { await api('/api/settings', { method: 'PUT', body }); } catch (x) { err.textContent = x.message; return; }
     await reload();
     // First run: go straight on to the questions about you.
     if (!editing && !Object.keys(S.settings.profile || {}).length) S.view = 'profile';
-    // New roles mean the career sites have to be read again.
+    // New roles or a new place mean the career sites have to be read again.
     if (!S.lastScrape) return runScrape(true);
-    if (rolesChanged) return runScrape(false);
+    if (rolesChanged || radiusChanged || body.coords || body.customPlace || body.locationLabel) return runScrape(false);
     render();
   };
 }

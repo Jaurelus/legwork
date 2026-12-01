@@ -60,7 +60,9 @@ Do not ask for passwords, SSN, date of birth or bank details.
 Settings: `PUT /api/settings` with any of `targetRoles` (list of lowercase job titles), `locationLabel`, `radiusMiles`, `quickRadius`, `remoteOk`,
 `relocate`, `earlyCareerOnly`, `showSenior`, `minPay`, `maxPerCompany`, `workPref` (`warehouse` or `any`),
 `shiftPref` (`afternoon`, `morning` or `any`), `skills` (list of lowercase strings), `onboarded: true`.
-If the city is rejected, use the nearest large city from `GET /api/places?q=`.
+If the city is rejected, ask for the town's coordinates (or look them up and have the user confirm them) and send
+`customPlace: {"label": "Town, ST", "coords": "latitude, longitude"}` instead of `locationLabel`. Only US
+locations are supported.
 
 Profile: `PUT /api/settings` with `{"profile": {...}}`. This **replaces** the whole profile, so merge with
 the saved one first. Keys: `firstName lastName email phone address1 city state zip linkedin github

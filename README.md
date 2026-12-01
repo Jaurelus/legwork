@@ -24,6 +24,8 @@ Every application is tracked from "saved" to "offer".
      ```
 4. **Open http://localhost:4173** in your browser.
    - **Step 1, your search:** the positions you want, your city, remote or relocation, pay floor, skills.
+     Pick your city from the suggestions, press **Use my location**, or add any other US town under
+     **My town isn't listed**.
    - **Step 2, about you (Profile tab):** upload your resume, answer the questions, press **Save profile**.
 
    The first read of all career sites takes a few minutes.
@@ -126,7 +128,7 @@ Tags on each role: `+ equity`, `+ bonus`, `2027 start`, `needs clearance`, `hybr
 - **Experience fit:** the title level, capped by the years the posting asks for. New grad / entry / "0-2 years" up; senior, staff and internships hidden by default.
 - **Skills:** keywords you list in the search settings.
 - **Location:** your city + radius, remote, or "will relocate". Computed offline from a built-in
-  city list, so your location never goes to a geocoding service.
+  city list (plus the town you add, if yours isn't on it), so your location never goes to a geocoding service.
 
 ## Apply flow
 
@@ -140,5 +142,5 @@ Each change is timestamped, and notes are stored per role.
   APIs** (the build environment blocked those hosts). Sources shows "board not found" for any wrong one;
   fix or disable it.
 - Not covered: custom-built career sites with no ATS, and Workday tenants beyond the four seeded
-  (add them by URL). The city list covers ~100 US metros; a job in a smaller town falls back to its state.
+  (add them by URL). US only. The city list covers ~100 US metros; apart from your own town, a job in a smaller town falls back to its state.
 - SmartRecruiters' list feed has no description, so those roles are matched on title/level only.
