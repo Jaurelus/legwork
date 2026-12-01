@@ -1,146 +1,312 @@
 # Legwork
 
-A personal job finder and application tracker. It reads **official employer career sites only**
-(no Indeed, LinkedIn, Glassdoor, etc.), **verifies each role is open on the company's own site**, and
-keeps two separate searches:
+Legwork is a job finder and application tracker that runs **on your own computer**. You tell it what jobs you
+want and where. It reads employers' own career sites (not Indeed or LinkedIn), checks that each posting is
+still open, ranks the results with pay counting most, and keeps a spreadsheet of everything you save or
+apply to. With Claude, it can also fill out application forms for you, stopping before the final Submit.
 
-- **Career**: full-time roles matching the positions you list, ranked with **pay weighted at 50%**.
-- **Right now**: seasonal / part-time / temp work near you for the next couple of months, ranked by hourly pay and commute.
+It is a small website that only you can see. Nothing is hosted online and there is no account to make for the
+app itself.
 
-Every application is tracked from "saved" to "offer".
+**Contents**
 
-## Getting it running (first time, about 10 minutes)
+1. [Words you'll see](#1-words-youll-see)
+2. [Install Node.js](#2-install-nodejs-once)
+3. [Get Legwork onto your computer](#3-get-legwork-onto-your-computer)
+4. [The terminal, and why the folder matters](#4-the-terminal-and-why-the-folder-matters)
+5. [Start and stop the app](#5-start-and-stop-the-app)
+6. [First-time setup](#6-first-time-setup)
+7. [Using Legwork](#7-using-legwork)
+8. [Letting Claude fill applications](#8-letting-claude-fill-applications-optional)
+9. [Your data, backups and updates](#9-your-data-backups-and-updates)
+10. [Troubleshooting](#10-troubleshooting)
+11. [Limits](#11-limits)
 
-1. **Install Node.js** (version 22.13 or newer). Get the "LTS" installer from https://nodejs.org and click through it.
-   Check it worked by opening a terminal (Mac: Terminal app. Windows: PowerShell) and typing `node -v`.
-   You should see `v22.13` or higher.
-2. **Download Legwork.** On the GitHub page, press **Code > Download ZIP** and unzip it somewhere easy, or
-   `git clone` it. If the repository is private, sign in with the GitHub account that was invited.
-3. **Start it.** Either:
-   - **Double-click** `start.command` (Mac) or `start.bat` (Windows), or
-   - in a terminal, go into the folder and run:
-     ```bash
-     npm start
-     ```
-4. **Open http://localhost:4173** in your browser.
-   - **Step 1, your search:** the positions you want, your city, remote or relocation, pay floor, skills.
-     Pick your city from the suggestions, press **Use my location**, or add any other US town under
-     **My town isn't listed**.
-   - **Step 2, about you (Profile tab):** upload your resume, answer the questions, press **Save profile**.
+---
 
-   The first read of all career sites takes a few minutes.
-5. **Leave the terminal window open** while you use it. Closing it stops the app. Your data stays saved in `data/legwork.db`.
+## 1. Words you'll see
 
-## Letting Claude fill applications (optional)
+| Word | What it means |
+|---|---|
+| **GitHub** | A website that stores code. This project lives there. |
+| **Repository** ("repo") | One project on GitHub: a folder of files plus its history. |
+| **Download ZIP** | Getting the whole folder as a single compressed file. |
+| **git clone** | A command that copies a repo to your computer and remembers where it came from, so you can update it later. |
+| **Terminal** | A window where you type commands instead of clicking. Mac calls it Terminal. Windows has PowerShell and Command Prompt. |
+| **Node.js** | A free program that runs Legwork. You install it once. |
+| **localhost** | "This computer". `http://localhost:4173` is a page served by your own machine. |
 
-The finder and tracker work on their own. To have applications filled for you, you also need:
+You do **not** need to know how to code.
 
-- [Claude Code](https://claude.com/claude-code) (desktop app or terminal) with your own Claude account
-- the **Claude in Chrome** browser extension
+## 2. Install Node.js (once)
 
-Open this folder in Claude Code and say **"set me up"**. Claude reads your resume, suggests positions,
-interviews you about the rest and saves the answers. After that, say **"give me 5 applications"**. Claude picks roles, writes cover letters and fills
-the forms in Chrome. **It never presses Submit**: you review each one and send it yourself.
+1. Go to https://nodejs.org
+2. Download the **LTS** version and run the installer. Click through with the default choices.
+3. Check that it worked. Open a terminal (see [section 4](#4-the-terminal-and-why-the-folder-matters)), type
+   this and press Enter:
 
-On Mac, if double-clicking `start.command` is blocked, right-click it and choose **Open**.
+   ```bash
+   node -v
+   ```
 
-Your profile, database, resume and cover letters stay on your computer and are listed in `.gitignore`.
-What you share with Claude during setup and form filling is processed by your Claude account.
+   You should see a number such as `v22.18.0`. It must be **22.13 or higher**. If you see "command not found",
+   close the terminal, open a new one and try again.
 
-Optional:
+There is nothing else to install. Legwork has no extra packages, so you never need `npm install`.
+
+## 3. Get Legwork onto your computer
+
+Pick **one** of these.
+
+### Option A: someone sent you a ZIP file (or a link to one)
+
+1. Save the file, for example to your **Downloads** folder.
+2. Unzip it. **Mac:** double-click it. **Windows:** right-click it and choose **Extract All**.
+3. You now have a folder called `legwork`. Move it somewhere you'll remember, such as **Documents**.
+
+On Windows, make sure you extract it. Running files from inside the ZIP preview does not work.
+
+### Option B: download the ZIP from GitHub
+
+The project page is **https://github.com/Jaurelus/legwork**.
+
+The repository is **private**. Before the link works for you:
+
+1. Make a free account at https://github.com
+2. Send the owner your GitHub username. They invite you.
+3. Accept the invitation (it arrives by email, or appears at https://github.com/notifications).
+
+If you see a "404" page, you are not signed in or have not accepted the invitation yet.
+
+Then on the project page press the green **Code** button, choose **Download ZIP**, and unzip it as in
+Option A. The folder may be called `legwork-main`.
+
+### Option C: git clone (easiest to update later)
+
+`git clone` needs a program called **git**.
+
+- **Mac:** type `git --version` in Terminal. If git is missing, a window offers to install the developer
+  tools. Accept it and wait.
+- **Windows:** install it from https://git-scm.com/download/win with the default choices, then open a new
+  terminal.
+
+Now decide **where** the project should go. `git clone` creates the new folder **inside whatever folder your
+terminal is currently in**, so move there first:
 
 ```bash
-npm run verify   # checks every company board + careers page against the live internet
-npm test         # tests, run offline against a local stand-in for the career systems
+cd Documents
 ```
 
-**Back up your tracker** with "Export to Excel (CSV)" on the Tracker tab, or copy `data/legwork.db`.
+Then copy the project:
 
-## Searching outside software
+```bash
+git clone https://github.com/Jaurelus/legwork.git
+```
 
-List the job titles you want in the first step (you can change them from the location button at the top).
-Two things to know:
+This creates `Documents/legwork`. Because the repository is private, GitHub asks you to prove who you are:
 
-- The built-in company list leans toward tech, plus some large retail and logistics employers. Add the
-  employers in your field on the **Sources** tab by pasting their careers page.
-- Pay estimates for postings with no listed salary are rough and tuned for tech.
+- **Windows:** a browser window opens. Sign in and approve.
+- **Mac:** it may ask for a username and password. GitHub does **not** accept your normal password here. At
+  https://github.com/settings/tokens choose **Generate new token (classic)**, tick **repo**, create it, and
+  paste that token when asked for the password. Nothing appears while you paste; that is normal. Treat the
+  token like a password.
 
-## The tracker
+If signing in gives you trouble, use Option B instead.
 
-A spreadsheet of everything you've saved or applied to. Click a cell to edit it; it saves when you leave the
-cell. Click a column header to sort. Columns: company, role, track, status, applied date, follow-up date,
-pay, location, contact, next step, notes, posting link. Applying sets a follow-up date a week out, and
-overdue follow-ups turn red. "+ Add application" logs roles you found yourself (career fair, referral,
-recruiter email). Export downloads a CSV that opens in Excel or Google Sheets.
+## 4. The terminal, and why the folder matters
 
-See `ARCHITECTURE.md` for how it all fits together and the gaps fixed in the latest review.
+### Open a terminal
 
-## How postings are sourced (the hard part)
+- **Mac:** press `Cmd` + `Space`, type `Terminal`, press Enter.
+- **Windows:** press the Windows key, type `PowerShell`, press Enter.
 
-Most company career pages are a thin skin over an applicant-tracking system (ATS), and the big ATS
-vendors expose the company's own open roles as JSON. Legwork talks to those feeds directly:
+### "Which folder am I in?"
 
-| ATS | Feed | Typical employers |
+A terminal is always **inside one folder**. Commands act on that folder. A new terminal usually starts in your
+home folder, which is not where Legwork is.
+
+This matters because `npm start` looks for a file called `package.json` **in the current folder**. If you run
+it anywhere else, you get an error like `Could not read package.json` or `ENOENT`. The fix is to move into the
+Legwork folder first.
+
+| What you want | Mac | Windows (PowerShell) |
 |---|---|---|
-| Greenhouse | `boards-api.greenhouse.io/v1/boards/<slug>/jobs` | tech / startups |
-| Lever | `api.lever.co/v0/postings/<slug>` | tech / startups |
-| Ashby | `api.ashbyhq.com/posting-api/job-board/<slug>` | newer startups |
-| SmartRecruiters | `api.smartrecruiters.com/v1/companies/<id>/postings` | mid/large cos |
-| Workday | `<tenant>.wdN.myworkdayjobs.com/wday/cxs/...` | defense, finance, logistics (big in FL) |
+| Show the folder you're in | `pwd` | `pwd` |
+| List what's inside it | `ls` | `ls` |
+| Go into a folder | `cd Documents` | `cd Documents` |
+| Go up one level | `cd ..` | `cd ..` |
 
-Each posting links to the employer's own apply page, so the Apply button takes you to the real thing.
+`cd` means "change directory" (directory is another word for folder).
 
-**Growing the list:** Sources tab > paste any careers page or job link. `server/detect.js` works out
-which ATS powers it (from the URL, or by scanning the page for embeds) and verifies the board exists
-before saving. Aggregator domains are refused. Companies with a fully custom careers site (no ATS)
-are the one gap; see "Not covered" below.
+### Get into the Legwork folder
 
-**Freshness:** each refresh re-reads every enabled board. New roles get a `new` tag; roles that vanish
-from a board are marked closed (still visible if you'd tracked them).
+If you put it in Documents:
 
-## Verification ("is it really open on their site?")
+```bash
+cd Documents/legwork
+```
 
-Greenhouse, Lever, Ashby, SmartRecruiters and Workday are the systems behind employers' own career
-pages, but their links (e.g. `boards.greenhouse.io`) can look like job boards. So every role must pass
-two checks before it is shown (strict mode, on by default):
+(Use `legwork-main` if that is what your folder is called.)
 
-1. **Company link**: the company's own careers page (on its own domain, listed as `site` in
-   `data/companies.json`) points at the board we read. That proves the feed is the employer's official one.
-   Careers pages that build their list with JavaScript can hide the link, so Sources has a **Confirm**
-   button for when you've checked by eye.
-2. **Posting live**: the posting page still loads and doesn't say it's closed. This runs for the top 100
-   roles per track after every refresh, again when you open a role, and once more right before Apply
-   opens the page. A closed role is removed instead of opened.
+**Shortcut:** type `cd` followed by a space, drag the Legwork folder from Finder or File Explorer onto the
+terminal window, and press Enter. If you type a path yourself and it contains spaces, put quotes around it:
+`cd "My Stuff/legwork"`.
 
-## Ranking
+Check you are in the right place:
 
-**Career:** `score = 0.50 pay + 0.25 experience fit + 0.13 skills + 0.12 location`, plus up to +4 for very fresh postings and up to -6 for stale ones (`server/score.js`).
+```bash
+ls
+```
 
-Pay is compared by **what it's worth where you live**: each salary is adjusted for state income tax and cost of living (`server/money.js`). $150k in San Francisco ranks like ~$104k in Fort Lauderdale; $150k in Austin like ~$154k. Turn this off in settings to rank on gross pay.
+You should see `package.json`, `README.md`, `server` and `public` in the list.
 
-Tags on each role: `+ equity`, `+ bonus`, `2027 start`, `needs clearance`, `hybrid`, `posted Nd ago`, `+N more locations`.
+## 5. Start and stop the app
 
-**Right now:** `score = 0.38 commute + 0.25 shift + 0.20 type of work + 0.15 hourly pay + 0.02 how short-term it is`. The commute radius is separate (default 20 mi), there is no relocation, and a posting that only names a state doesn't count as nearby.
+From inside the Legwork folder:
 
-- **Pay:** posted salary when present (new-grad roles use the low end of a band, since that's where
-  new grads land). When a posting lists none, it falls back to a per-company tier guess in
-  `data/companies.json`, always shown as "estimated" and slightly discounted. **Tune the tiers.**
-- **Experience fit:** the title level, capped by the years the posting asks for. New grad / entry / "0-2 years" up; senior, staff and internships hidden by default.
-- **Skills:** keywords you list in the search settings.
-- **Location:** your city + radius, remote, or "will relocate". Computed offline from a built-in
-  city list (plus the town you add, if yours isn't on it), so your location never goes to a geocoding service.
+```bash
+npm start
+```
 
-## Apply flow
+When it prints `Legwork running at http://localhost:4173`, open your browser and go to
+**http://localhost:4173**
 
-Apply opens the official posting in a new tab and leaves a banner behind: **Yes, mark applied / Not yet,
-save it / Not for me.** Statuses: saved, applied, interviewing, offer, rejected, I declined, not for me.
-Each change is timestamped, and notes are stored per role.
+- **Keep the terminal window open** while you use Legwork. Closing it stops the app.
+- To stop on purpose, click the terminal and press `Ctrl` + `C` (on Mac too).
+- To use it again another day, open a terminal, `cd` into the folder, and run `npm start`.
 
-## Known limits
+### Without typing: double-click
 
-- Company slugs in `data/companies.json` are best guesses and **have not been verified against the live
-  APIs** (the build environment blocked those hosts). Sources shows "board not found" for any wrong one;
-  fix or disable it.
-- Not covered: custom-built career sites with no ATS, and Workday tenants beyond the four seeded
-  (add them by URL). US only. The city list covers ~100 US metros; apart from your own town, a job in a smaller town falls back to its state.
-- SmartRecruiters' list feed has no description, so those roles are matched on title/level only.
+- **Mac:** double-click `start.command`. The first time, macOS may block it. Open **System Settings >
+  Privacy & Security**, scroll down and press **Open Anyway**, then double-click it again. If it still will
+  not run, use `npm start` above.
+- **Windows:** double-click `start.bat`. If a blue "Windows protected your PC" box appears, press **More
+  info > Run anyway**.
+
+The app also opens your browser for you.
+
+## 6. First-time setup
+
+The first screen asks about **your search**.
+
+| Question | Tips |
+|---|---|
+| **Positions you're searching for** | Job titles separated by commas, for example `data analyst, business analyst`. A job appears only if its title contains **every word** of one entry, so short entries find more. `nurse` finds more than `registered intensive care nurse`. |
+| **City** | Type `City, ST` and pick a suggestion, or press **Use my location**. If your town is missing, open **My town isn't listed**, keep the `City, ST` text, and add coordinates (in Google Maps, right-click your town and click the numbers to copy them). |
+| **Distances** | How far still counts as "nearby" for career jobs, and how far you would commute for short-term work. |
+| **Remote / relocate** | Whether to include remote jobs, and jobs elsewhere in the US. |
+| **Pay floor** | Optional. Hides jobs paying less. |
+| **Skills** | Words to look for in postings, such as `excel, sql, python`. |
+
+Press **Start search**. Legwork now reads the career sites. **The first read takes several minutes**; leave it
+running.
+
+Next you land on the **Profile** tab (step 2, about you):
+
+1. **Upload your resume** (PDF or Word).
+2. Fill in contact details, links, education, work eligibility and the short answers. Skip anything you
+   prefer not to say.
+3. Press **Save profile**.
+
+The profile is only used when Claude fills applications. Never type your Social Security number, date of birth
+or passwords into it.
+
+To change your search later, click your **city name** at the top of the page.
+
+## 7. Using Legwork
+
+| Tab | What it's for |
+|---|---|
+| **Career** | Full-time jobs matching your positions, with a match score out of 100. |
+| **Right now** | Seasonal, part-time and temporary work near you. Empty if no employer on the list has any nearby. |
+| **Tracker** | Spreadsheet of everything you saved or applied to. |
+| **Profile** | Your resume and answers. |
+| **Sources** | The employers being read, and where you add more. |
+
+**On each job:**
+
+- Click the title to read the posting and see why it got its score.
+- **Apply** opens the real posting on the employer's site. A banner then asks whether you submitted it.
+- **Save** keeps it for later. **Pass** hides it.
+
+**Refresh postings** (top right) reads the career sites again. While the app is running it also refreshes by
+itself every 12 hours.
+
+If it says more jobs match but "haven't been verified yet", press **Verify the next 150**.
+
+**Add an employer:** on **Sources**, paste the company's careers page or a link to one of its jobs, and choose
+whether it is for Career, Right now or both. This works for companies using common hiring systems
+(Greenhouse, Lever, Ashby, SmartRecruiters, Workday and similar). Fully custom career sites can't be read.
+
+**Tracker:** click a cell to edit it; it saves when you leave the cell. Click a column header to sort. Applying
+sets a follow-up date a week out, and overdue ones turn red. **+ Add application** logs jobs you found
+yourself. **Export to Excel (CSV)** downloads a copy.
+
+## 8. Letting Claude fill applications (optional)
+
+Everything above works without this. To have forms filled for you, you also need:
+
+- [Claude Code](https://claude.com/claude-code) (desktop app or terminal), signed in to **your own** Claude
+  account on a plan that includes it
+- the **Claude in Chrome** browser extension, in Google Chrome
+
+Then:
+
+1. Open the Legwork folder in Claude Code. In the desktop app, choose the folder in the Code tab. In a
+   terminal, `cd` into the folder and run `claude`.
+2. Type **set me up**. Claude reads your resume, suggests positions, asks about the rest and saves it.
+3. Type **give me 5 applications**. Claude picks jobs, writes cover letters and fills the forms in Chrome.
+4. Read each filled form, fix anything wrong, and **press Submit yourself**. Claude never submits.
+
+Tips: keep the computer on and Chrome open until you have submitted, because a closed tab loses the filled
+form. Read every cover letter before sending it. What you share with Claude is processed by your Claude
+account.
+
+## 9. Your data, backups and updates
+
+Everything about you stays in two places inside the Legwork folder:
+
+- `data/legwork.db`: your settings, jobs and tracker
+- `applications/`: your resume, cover letters and notes
+
+Both are excluded from GitHub (see `.gitignore`). **Do not email your own Legwork folder to someone** after you
+have used it, because it contains these files.
+
+**Back up:** stop the app, then copy those two to a safe place.
+
+**Update to a newer version:**
+
+- If you used `git clone`: `cd` into the folder and run `git pull`.
+- If you used a ZIP: download the new one, then copy your old `data/legwork.db` (and any files next to it
+  starting with `legwork.db`) and your `applications` folder into the new folder. Upload your resume again on
+  the Profile tab.
+
+## 10. Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Could not read package.json` or `ENOENT` | Your terminal is in the wrong folder. See [section 4](#4-the-terminal-and-why-the-folder-matters). |
+| `npm: command not found` / "not recognized" | Install Node.js, then open a **new** terminal. |
+| PowerShell says "running scripts is disabled" | Type `npm.cmd start` instead, or use Command Prompt. |
+| `No such built-in module: node:sqlite` | Your Node.js is too old. Install the current LTS version. |
+| `EADDRINUSE` | Legwork is already running in another window. Use it, or close that window. |
+| Browser says it can't connect | The app isn't running. Run `npm start` and keep the window open. |
+| No jobs show up | Wait for the first read to finish, use shorter position names, turn on relocate or remote, or add employers on Sources. |
+| A company shows "board not found" | It moved to another system. Turn it off on Sources, or add its new careers link. |
+| GitHub shows 404 | Sign in and accept the invitation. |
+
+## 11. Limits
+
+- **United States only.**
+- The built-in employer list leans toward tech, plus some large retail and logistics employers. In other
+  fields, add employers on the Sources tab.
+- Pay estimates for postings without a listed salary are rough and tuned for tech.
+- The built-in city list covers major metro areas. Besides your own town, a job in a small town is placed by
+  its state.
+- The app saves your resume but does not read it. Claude does that during "set me up".
+
+---
+
+How it works inside (sources, verification, ranking) is described in [ARCHITECTURE.md](ARCHITECTURE.md).
+Developers: `npm test` runs the tests offline, and `npm run verify` checks every company board against the live
+internet.

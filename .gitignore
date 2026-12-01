@@ -9,3 +9,4 @@ applications/
 *.docx
 .env
 .claude/settings.local.json
+*.zip

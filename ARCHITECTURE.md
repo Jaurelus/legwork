@@ -31,7 +31,7 @@ One small Node server and one SQLite file, both on your computer. No accounts, n
    track runs its own searches there.
 2. **Store**. A posting's ID is `system|board|posting-id`, so re-reading is an update, not a duplicate.
    Anything a board stops listing is marked closed. Tracked roles never disappear from your tracker.
-3. **Verify** (`server/verify.js`). After each read, the top 100 roles per track are checked: the posting
+3. **Verify** (`server/verify.js`). After each read, the top roles per track are checked (300 career, 150 short-term): the posting
    page must load and not say it's closed, and the company's own careers page must point at the board.
    Strict mode (default) hides anything that hasn't passed both.
 4. **Rank** (`server/score.js`, `server/money.js`). Scores are computed when you load the page, not when
@@ -84,3 +84,58 @@ Auto-refresh: while `npm start` is running, postings are re-read every 12 hours.
 - **The pay adjustment is approximate**: a state-tax rate plus a living-cost index for ~100 metros. It's for ranking, not budgeting.
 - **Board names and careers URLs in `data/companies.json` are best guesses** until `npm run verify` runs on a machine with internet access.
 - **One user, one computer.** The server only listens on localhost. Moving to multiple devices would mean hosting it and adding login, which isn't worth it for a personal tool.
+
+## How postings are sourced (the hard part)
+
+Most company career pages are a thin skin over an applicant-tracking system (ATS), and the big ATS
+vendors expose the company's own open roles as JSON. Legwork talks to those feeds directly:
+
+| ATS | Feed | Typical employers |
+|---|---|---|
+| Greenhouse | `boards-api.greenhouse.io/v1/boards/<slug>/jobs` | tech / startups |
+| Lever | `api.lever.co/v0/postings/<slug>` | tech / startups |
+| Ashby | `api.ashbyhq.com/posting-api/job-board/<slug>` | newer startups |
+| SmartRecruiters | `api.smartrecruiters.com/v1/companies/<id>/postings` | mid/large cos |
+| Workday | `<tenant>.wdN.myworkdayjobs.com/wday/cxs/...` | defense, finance, logistics (big in FL) |
+
+Each posting links to the employer's own apply page, so the Apply button takes you to the real thing.
+
+**Growing the list:** Sources tab > paste any careers page or job link. `server/detect.js` works out
+which ATS powers it (from the URL, or by scanning the page for embeds) and verifies the board exists
+before saving. Aggregator domains are refused. Companies with a fully custom careers site (no ATS)
+are the one gap; see "Not covered" below.
+
+**Freshness:** each refresh re-reads every enabled board. New roles get a `new` tag; roles that vanish
+from a board are marked closed (still visible if you'd tracked them).
+
+## Verification ("is it really open on their site?")
+
+Greenhouse, Lever, Ashby, SmartRecruiters and Workday are the systems behind employers' own career
+pages, but their links (e.g. `boards.greenhouse.io`) can look like job boards. So every role must pass
+two checks before it is shown (strict mode, on by default):
+
+1. **Company link**: the company's own careers page (on its own domain, listed as `site` in
+   `data/companies.json`) points at the board we read. That proves the feed is the employer's official one.
+   Careers pages that build their list with JavaScript can hide the link, so Sources has a **Confirm**
+   button for when you've checked by eye.
+2. **Posting live**: the posting page still loads and doesn't say it's closed. This runs for the top career and
+   short-term roles after every refresh, again when you open a role, and once more right before Apply
+   opens the page. A closed role is removed instead of opened.
+
+## Ranking
+
+**Career:** `score = 0.50 pay + 0.25 experience fit + 0.13 skills + 0.12 location`, plus up to +4 for very fresh postings and up to -6 for stale ones (`server/score.js`).
+
+Pay is compared by **what it's worth where you live**: each salary is adjusted for state income tax and cost of living (`server/money.js`). $150k in San Francisco ranks like ~$104k in Fort Lauderdale; $150k in Austin like ~$154k. Turn this off in settings to rank on gross pay.
+
+Tags on each role: `+ equity`, `+ bonus`, `2027 start`, `needs clearance`, `hybrid`, `posted Nd ago`, `+N more locations`.
+
+**Right now:** `score = 0.38 commute + 0.25 shift + 0.20 type of work + 0.15 hourly pay + 0.02 how short-term it is`. The commute radius is separate (default 20 mi), there is no relocation, and a posting that only names a state doesn't count as nearby.
+
+- **Pay:** posted salary when present (new-grad roles use the low end of a band, since that's where
+  new grads land). When a posting lists none, it falls back to a per-company tier guess in
+  `data/companies.json`, always shown as "estimated" and slightly discounted. **Tune the tiers.**
+- **Experience fit:** the title level, capped by the years the posting asks for. New grad / entry / "0-2 years" up; senior, staff and internships hidden by default.
+- **Skills:** keywords you list in the search settings.
+- **Location:** your city + radius, remote, or "will relocate". Computed offline from a built-in
+  city list (plus the town you add, if yours isn't on it), so your location never goes to a geocoding service.
