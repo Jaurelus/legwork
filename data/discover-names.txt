@@ -1,0 +1,622 @@
+# One company per line. Used by `npm run discover`. Add your own: local employers, startups you like, anyone hiring new grads.
+# South Florida / Florida tech, fintech, health, aerospace
+Cross Country Healthcare
+Ultimate Software
+Ultimate Kronos Group
+Kaseya
+Citrix
+Cvent
+Magic Leap
+Blue Origin
+Relativity Space
+Terran Orbital
+Embraer
+MasterCard Boca
+Sensormatic
+Tyco
+Modernizing Medicine
+ModMed
+Nielsen
+Welltower
+Lextech
+Jabil
+Sprout Social
+Brightstar
+Cigna
+Ryder
+Carnival
+Royal Caribbean
+Norwegian Cruise Line
+Lennar
+Bluegreen Vacations
+Seacoast Bank
+Benefytt
+NetSpend
+CareCloud
+Digital Ocean
+Greenway Health
+Kforce
+Kelly Services
+Moneylion
+Bitpay
+Hotwire Communications
+Zeta Global
+SBA Communications
+Sapiens
+Tradestation
+TradeStation
+Trulieve
+Bluelabs
+Fanatics
+Ocwen
+Ladder
+Papa Johns
+Rev.com
+Cyxtera
+Cross River
+Cypress Creek
+Tampa General
+Syniverse
+Sykes
+Spectrum
+TECO
+Raymond James
+Jabil Circuit
+KnowBe4
+Digital Media Solutions
+Kyriba
+Pearl
+WellCare
+Ceridian
+Paychex
+Fortegra
+Duos Technologies
+LiveVox
+Proofpoint
+Lightspeed
+Vacasa
+iHeartMedia
+Elevate
+Sunshine Bancorp
+OneBlood
+Medical Solutions
+Yellowfin
+Tropical Smoothie
+Simplr
+Floridays
+Ocean Bank
+Bacardi
+Univision
+Telemundo
+Cisneros
+Kaluza
+Moovila
+Shutterfly
+Cambridge Savings
+# Remote-first startups and growth companies that hire new grads
+Vercel
+Supabase
+Retool
+Hex
+Mercury
+Brex
+Rippling
+Deel
+Gusto
+Zapier
+Webflow
+Airtable
+Miro
+Loom
+Calendly
+Grammarly
+Duolingo
+Coursera
+Chegg
+Quizlet
+Khan Academy
+Handshake
+Faire
+Flexport
+Attentive
+Klaviyo
+Gong
+Amplitude
+Mixpanel
+Segment
+Heap
+LaunchDarkly
+PagerDuty
+Sentry
+Honeycomb
+Grafana Labs
+Temporal
+Prefect
+Dagster
+Fivetran
+dbt Labs
+Snowflake
+Confluent
+Elastic
+HashiCorp
+Postman
+Netlify
+Render
+Fly.io
+Railway
+PlanetScale
+Neon
+Cockroach Labs
+Redis
+Pulumi
+Tailscale
+Cloudflare
+Fastly
+Zscaler
+Snyk
+Wiz
+Island
+Abnormal Security
+Vanta
+Drata
+Secureframe
+Chainguard
+1Password
+Bitwarden
+Plaid
+Mercury
+Modern Treasury
+Moov
+Lithic
+Marqeta
+Stripe
+Adyen
+Checkout.com
+Wise
+Chime
+Dave
+Varo
+Current
+SoFi
+Upstart
+Pagaya
+LendingClub
+Blend
+Better
+Opendoor
+Offerpad
+Zillow
+Redfin
+Compass
+Procore
+Toast
+Olo
+Square
+Block
+Shopify
+BigCommerce
+Bolt
+Affirm
+Klarna
+Carta
+Pilot
+Bench
+Ramp
+Navan
+TripActions
+Hopper
+Vacasa
+Sonder
+Turo
+Getaround
+Samsara
+Motive
+Verkada
+Anduril
+Shield AI
+Saronic
+Hadrian
+Applied Intuition
+Skydio
+Epirus
+Relativity
+Firefly Aerospace
+Rocket Lab
+Astranis
+Planet Labs
+Spire
+Maxar
+Sierra Space
+Vast
+Axiom Space
+Redwire
+Voyager
+Lunar Outpost
+Intuitive Machines
+# Health / education / other
+Oscar Health
+Devoted Health
+Clover Health
+Hims
+Ro
+Zocdoc
+Headway
+Spring Health
+Lyra
+Cerebral
+Included Health
+Tempus
+Flatiron Health
+Veeva
+Doximity
+Komodo Health
+Cedar
+Zus
+Elation
+Healthie
+Canvas Medical
+Abridge
+Ambience
+Nabla
+Suki
+Color
+Ginkgo
+Benchling
+Recursion
+Insitro
+Strava
+Peloton
+Whoop
+Oura
+Eight Sleep
+Discord
+Roblox
+Epic Games
+Riot Games
+Unity
+Niantic
+Scopely
+Zynga
+Playstudios
+Jam City
+Glu
+Hasbro
+Mattel
+Spotify
+SoundCloud
+Bandcamp
+Audible
+Twitch
+Vimeo
+Substack
+Medium
+Patreon
+Ghost
+Beehiiv
+Squarespace
+Wix
+GoDaddy
+Namecheap
+Tucows
+Wikimedia
+Mozilla
+Automattic
+DuckDuckGo
+Brave
+Proton
+Signal
+Cloudinary
+Imgix
+Twilio
+SendGrid
+Bandwidth
+Vonage
+Plivo
+MessageBird
+Sinch
+Intercom
+Zendesk
+Freshworks
+HubSpot
+Drift
+Front
+Help Scout
+Gladly
+Kustomer
+Ada
+Forethought
+# Added: more employers likely to hire new grads (software, fintech, health tech, data, infra)
+Ramp
+Rippling
+Gusto
+Justworks
+Checkr
+Lattice
+Culture Amp
+Greenhouse Software
+Lever
+Ashby
+Amplitude
+Braze
+Iterable
+Segment
+Sprinklr
+Qualtrics
+Medallia
+Alteryx
+Datarobot
+Dataiku
+Domino Data Lab
+Weights & Biases
+Hugging Face
+Cohere
+Mistral
+Perplexity
+Character
+Runway
+Midjourney
+Replit
+Sourcegraph
+Cursor
+Anysphere
+Glean
+Writer
+Jasper
+Notion
+Coda
+Clickup
+Monday
+Asana
+Smartsheet
+Box
+Dropbox
+Zoom
+Slack
+Okta
+Auth0
+CrowdStrike
+SentinelOne
+Sumo Logic
+Datadog
+New Relic
+Splunk
+Dynatrace
+Rubrik
+Cohesity
+Pure Storage
+Nutanix
+VMware
+Red Hat
+Canonical
+SUSE
+Docker
+Kong
+Apollo GraphQL
+Hasura
+Contentful
+Sanity
+Strapi
+Algolia
+Typesense
+Elastic
+Couchbase
+SingleStore
+Yugabyte
+Timescale
+Materialize
+Starburst
+Imply
+Cribl
+Tines
+Torq
+Expel
+Axonius
+Orca Security
+Lacework
+Snyk
+Semgrep
+Socket
+Wiz
+Lumen
+Brightcove
+Vimeo
+Mux
+Bitmovin
+Cloudflare
+Akamai
+Fastly
+Backblaze
+Wasabi
+Box
+# Added 2026-11-23: third batch (software product companies likely to hire new grads, remote-friendly or Florida/Southeast)
+Okta
+Twilio
+SendGrid
+Bandwidth
+Telnyx
+Nextiva
+Ribbon Communications
+RingCentral
+Dialpad
+Aircall
+Gong
+Outreach
+Salesloft
+Clari
+People.ai
+Drift
+Qualified
+Heap
+FullStory
+LogRocket
+Pendo
+WalkMe
+Appcues
+Userpilot
+Chameleon
+Whatfix
+Mixpanel
+PostHog
+June
+Statsig
+LaunchDarkly
+Split
+Optimizely
+Contentstack
+Prismic
+Storyblok
+Builder.io
+Retool
+Airplane
+Superblocks
+Appsmith
+Zapier
+Workato
+Tray.io
+Celigo
+Boomi
+MuleSoft
+Make
+n8n
+Merge
+Paragon
+Finch
+Plaid
+Teller
+Finicity
+MX
+Yodlee
+Akoya
+Dwolla
+Modern Treasury
+Increase
+Column
+Unit
+Treasury Prime
+Synctera
+Bond
+Galileo
+Lithic
+Highnote
+Marqeta
+Stripe
+Checkout
+Worldpay
+Nuvei
+Paysafe
+BlueSnap
+Recurly
+Chargebee
+Zuora
+Maxio
+Paddle
+FastSpring
+Lemon Squeezy
+Gumroad
+Teachable
+Thinkific
+Kajabi
+Podia
+Skillshare
+MasterClass
+Udemy
+Pluralsight
+Codecademy
+Brilliant
+Coursera
+edX
+2U
+Instructure
+PowerSchool
+Clever
+ClassDojo
+Kahoot
+Quizizz
+Nearpod
+Newsela
+Epic
+Cerner
+athenahealth
+NextGen Healthcare
+eClinicalWorks
+Veradigm
+Health Catalyst
+Phreesia
+Evolent
+Accolade
+Livongo
+Teladoc
+Amwell
+Doximity
+Ro
+Hims
+Noom
+Calm
+Headspace
+Talkspace
+BetterHelp
+Lyra Health
+Grow Therapy
+Alma
+Rula
+SimplePractice
+Jane App
+Zocdoc
+Parsley Health
+Carbon Health
+One Medical
+Oscar
+Bright Health
+Alignment Healthcare
+Clover
+Sana Benefits
+Collective Health
+Nayya
+Gusto
+Zenefits
+TriNet
+Paychex
+Paycor
+Paylocity
+Paycom
+Ceridian
+Dayforce
+Namely
+BambooHR
+Workable
+Lever
+SmartRecruiters
+iCIMS
+Jobvite
+HireVue
+Checkr
+Sterling
+HireRight
+Goodtime
+Metaview
+Ashby
+Gem
+SeekOut
+Hired
+Triplebyte
+Karat
+CodeSignal
+HackerRank
+CoderPad
+Replit
+Glitch
+CodeSandbox
+StackBlitz
+Vercel
+Netlify
+Render
+Heroku
+Fly.io
+Railway
+Koyeb
+DigitalOcean
+Linode
+Vultr
+Backblaze
+Wasabi
+Cloudflare

@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+
+# Personal: your database, resume, cover letters and notes never go to GitHub
+data/*.db
+data/*.db-*
+applications/
+*.pdf
+*.docx
+.env
+.claude/settings.local.json

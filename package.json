@@ -1,0 +1,16 @@
+{
+  "name": "legwork",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal job finder + application tracker. Sources only official employer career sites.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-force-exit --test-timeout=30000",
+    "verify": "node scripts/verify-companies.js",
+    "discover": "node scripts/discover.js"
+  }
+}
