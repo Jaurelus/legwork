@@ -70,15 +70,9 @@ On Windows, make sure you extract it. Running files from inside the ZIP preview 
 
 The project page is **https://github.com/Jaurelus/legwork**.
 
-The repository is **private**. Before the link works for you:
+The page is public, so you do not need a GitHub account.
 
-1. Make a free account at https://github.com
-2. Send the owner your GitHub username. They invite you.
-3. Accept the invitation (it arrives by email, or appears at https://github.com/notifications).
-
-If you see a "404" page, you are not signed in or have not accepted the invitation yet.
-
-Then on the project page press the green **Code** button, choose **Download ZIP**, and unzip it as in
+On the project page press the green **Code** button, choose **Download ZIP**, and unzip it as in
 Option A. The folder may be called `legwork-main`.
 
 ### Option C: git clone (easiest to update later)
@@ -103,15 +97,7 @@ Then copy the project:
 git clone https://github.com/Jaurelus/legwork.git
 ```
 
-This creates `Documents/legwork`. Because the repository is private, GitHub asks you to prove who you are:
-
-- **Windows:** a browser window opens. Sign in and approve.
-- **Mac:** it may ask for a username and password. GitHub does **not** accept your normal password here. At
-  https://github.com/settings/tokens choose **Generate new token (classic)**, tick **repo**, create it, and
-  paste that token when asked for the password. Nothing appears while you paste; that is normal. Treat the
-  token like a password.
-
-If signing in gives you trouble, use Option B instead.
+This creates `Documents/legwork`. No sign-in is needed.
 
 ## 4. The terminal, and why the folder matters
 
@@ -293,7 +279,7 @@ have used it, because it contains these files.
 | Browser says it can't connect | The app isn't running. Run `npm start` and keep the window open. |
 | No jobs show up | Wait for the first read to finish, use shorter position names, turn on relocate or remote, or add employers on Sources. |
 | A company shows "board not found" | It moved to another system. Turn it off on Sources, or add its new careers link. |
-| GitHub shows 404 | Sign in and accept the invitation. |
+| GitHub shows 404 | Check the address is exactly https://github.com/Jaurelus/legwork |
 
 ## 11. Limits
 
